@@ -1,0 +1,116 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Aastha ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      color: #333;
+      text-align: center;
+      overflow: hidden;
+    }
+    .container {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      padding: 20px;
+    }
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+    .typing {
+      border-right: 2px solid;
+      white-space: nowrap;
+      overflow: hidden;
+      width: 0;
+      animation: typing 3s steps(20, end) forwards, blink 0.7s infinite;
+    }
+    @keyframes typing {
+      to { width: 200px; }
+    }
+    @keyframes blink {
+      50% { border-color: transparent; }
+    }
+    p {
+      font-size: 1.2rem;
+      max-width: 500px;
+    }
+    .heart {
+      position: absolute;
+      color: red;
+      animation: float 5s linear infinite;
+    }
+    @keyframes float {
+      from { transform: translateY(100vh); opacity: 1; }
+      to { transform: translateY(-10vh); opacity: 0; }
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 25px;
+      background: #ff4e50;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #ff1e30;
+    }
+    .hidden {
+      display: none;
+      margin-top: 20px;
+      font-size: 1.2rem;
+      animation: fadeIn 2s ease-in;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>  <audio id="bgMusic" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+  </audio>  <div class="container">
+    <h1 class="typing">Hey Aastha ❤️</h1>
+    <p>
+      I don’t think I say this enough, but you really are someone special.
+      The way you smile, the way you exist… it just makes everything better.
+    </p><button onclick="startExperience()">Click me 🌸</button>
+
+<p id="message" class="hidden">
+  You’re not just beautiful on the outside… there’s something about your presence that feels calm and warm.
+  Talking to you feels easy, like everything just makes sense.
+  <br><br>
+  I really like you, Aastha… and I’d love to know you more. ❤️
+</p>
+
+  </div>  <script>
+    function startExperience() {
+      document.getElementById('message').classList.remove('hidden');
+      document.getElementById('bgMusic').play();
+      createHearts();
+    }
+
+    function createHearts() {
+      setInterval(() => {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.innerHTML = '❤️';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 5000);
+      }, 300);
+    }
+  </script></body>
+</html>
